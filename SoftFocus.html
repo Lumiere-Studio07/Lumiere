@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velora – Custom Edits & Aesthetic Services</title>
+  <meta name="description" content="Velora: Custom digital invitations, small edits, and aesthetic soft copies." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2937;
+      --card: #fafafa;
+      --header: #ffffff;
+      --footer: #f9fafb;
+      --button: #111827;
+      --accent: #111827;
+      --accent-light: rgba(17,24,39,0.05);
+      --accent-hover: rgba(17,24,39,0.12);
+      --transition-speed: 0.8s;
+      --select-bg: #fafafa;
+      --select-text: #111827;
+      --select-border: #d1d5db;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+    }
+
+    header, section, footer, button { transition: background var(--transition-speed) ease, color var(--transition-speed) ease; }
+
+    /* Scrolling top stripe */
+    #top-stripe { position: fixed; top: 0; left: 0; width: 100%; background: #fffae5; color: #b45309; font-weight: 600; overflow: hidden; white-space: nowrap; border-bottom: 1px solid #fbbf24; z-index: 1000; }
+    #top-stripe p { display: inline-block; padding-left: 100%; animation: marquee 15s linear infinite; margin: 0; }
+    @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-100%); } }
+
+    header { background: var(--header); color: var(--text); padding: 3rem 2rem 1rem 2rem; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+    nav a { color: var(--text); margin: 0 12px; text-decoration: none; font-weight: 600; }
+    nav a:hover { color: #ffd700; }
+    section { padding: 3rem 2rem; max-width: 900px; margin: auto; }
+    .card { background: var(--card); padding: 2rem; margin-bottom: 2rem; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+    footer { text-align: center; padding: 1.5rem; background: var(--footer); font-size: 0.9rem; color: #555; }
+    button { background: var(--button); color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+
+    .theme-selector select {
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--select-border);
+      background-color: var(--select-bg);
+      color: var(--select-text);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    #services h2 { color: var(--accent); text-align: center; font-size: 2.25rem; margin-bottom: 1.5rem; }
+    #services ul { list-style-type: none; padding: 0; }
+    #services li { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; padding: 0.8rem 1rem; border-left: 5px solid var(--accent); background: var(--accent-light); border-radius: 8px; }
+    #services li span.icon { font-size: 1.7rem; color: var(--accent); }
+
+  </style>
+</head>
+<body>
+
+<div id="top-stripe"><p>⚠️ Website in Progress – Stay Tuned! ⚠️</p></div>
+
+<header>
+  <h1>Velora</h1>
+  <p>Custom digital invitations, small edits, and aesthetic soft copies</p>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#orders">Place Order</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="theme-selector">
+    <label for="theme">Choose your aesthetic: </label>
+    <select id="theme" onchange="setTheme(this.value)">
+      <option value="minimal" selected>Minimal White</option>
+      <option value="lavender">Lavender</option>
+      <option value="warm">Warm</option>
+      <option value="soft-beige">Soft Beige</option>
+      <option value="dark-autumn">Dark (Autumn)</option>
+      <option value="dark-vamp">Dark (Vampire)</option>
+    </select>
+  </div>
+</header>
+
+<section id="services">
+  <div class="card">
+    <h2>🎨 My Services</h2>
+    <ul>
+      <li><span class="icon">💌</span><p>Custom digital invitations for birthdays, weddings, events</p></li>
+      <li><span class="icon">🖌️</span><p>Small graphic edits and adjustments</p></li>
+      <li><span class="icon">📁</span><p>Soft copies of designs delivered digitally</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="orders">
+  <div class="card">
+    <h2>📝 Place Your Order</h2>
+    <p>Interested in a custom order? Send me your requirements and I'll craft it beautifully.</p>
+    <button onclick="window.location.href='mailto:youremail@example.com?subject=Velora Order'">Send Order Request</button>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="card">
+    <h2>📬 Contact</h2>
+    <p>Email: youremail@example.com</p>
+    <p>Instagram: <a href="https://instagram.com/yourhandle" target="_blank">@yourhandle</a></p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Velora • Custom aesthetic services</p>
+</footer>
+
+<script>
+  function setTheme(theme) {
+    const root = document.documentElement;
+    const themes = {
+      minimal: {
+        '--bg':'#ffffff', '--text':'#1f2937', '--card':'#fafafa', '--header':'#ffffff', '--footer':'#f9fafb', '--button':'#111827', '--accent':'#111827', '--accent-light':'rgba(17,24,39,0.05)', '--accent-hover':'rgba(17,24,39,0.12)'
+      },
+      lavender: {
+        '--bg':'#f3f0ff', '--text':'#4b0082', '--card':'#f8f5ff', '--header':'#f5f0ff', '--footer':'#f3f0ff', '--button':'#4b0082', '--accent':'#6a0dad', '--accent-light':'rgba(106,13,173,0.05)', '--accent-hover':'rgba(106,13,173,0.12)'
+      },
+      warm: {
+        '--bg':'#fff8e1', '--text':'#7a4c00', '--card':'#fff3c4', '--header':'#fff6d8', '--footer':'#fff8e1', '--button':'#7a4c00', '--accent':'#d97706', '--accent-light':'rgba(217,119,6,0.05)', '--accent-hover':'rgba(217,119,6,0.12)'
+      },
+      'soft-beige': {
+        '--bg':'#fdf6f0', '--text':'#5a4630', '--card':'#f9f2eb', '--header':'#fcf5ed', '--footer':'#fdf6f0', '--button':'#5a4630', '--accent':'#a78b5c', '--accent-light':'rgba(167,139,92,0.05)', '--accent-hover':'rgba(167,139,92,0.12)'
+      },
+      'dark-autumn': {
+        '--bg':'#2b1b0f', '--text':'#e0d7c6', '--card':'#3a2719', '--header':'#2b1b0f', '--footer':'#2b1b0f', '--button':'#d6b984', '--accent':'#8b5e3c', '--accent-light':'rgba(139,94,60,0.05)', '--accent-hover':'rgba(139,94,60,0.12)'
+      },
+      'dark-vamp': {
+        '--bg':'#0b0b0b', '--text':'#ff5555', '--card':'#1a1a1a', '--header':'#0b0b0b', '--footer':'#0b0b0b', '--button':'#ff5555', '--accent':'#ff3333', '--accent-light':'rgba(255,51,51,0.05)', '--accent-hover':'rgba(255,51,51,0.12)'
+      }
+    };
+    const chosen = themes[theme] || themes['minimal'];
+    Object.keys(chosen).forEach(key => root.style.setProperty(key, chosen[key]));
+  }
+  setTheme('minimal');
+</script>
+
+</body>
+</html>
